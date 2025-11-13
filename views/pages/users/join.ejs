@@ -1,0 +1,60 @@
+<div class="row my-5 justify-content-center">
+    <div class="col-8 col-md-6 col-lg-4">
+      <h3 class="text-center mb-5">회원가입</h3>
+      <form id="join" name="frm" method="post">
+        <div class="input-group my-2">
+          <div class="input-group-text">이 메 일</div>
+          <input class="form-control" id="email" name="email" value="tomato@hot.com" />
+        </div>
+        <div class="input-group">
+          <div class="input-group-text">비밀번호</div>
+          <input
+            class="form-control"
+            id="password"
+            name="password"
+            type="password"
+            value="12345678"
+          />
+        </div>
+        <div class="my-3">
+          <button type="submit" class="btn btn-success w-100">회원가입</button>    
+          <!-- button type은 default가 submit 으로 type="submit" 기재하지 않아도 됨. -->      
+        </div>
+        <div class="text-end mt-3"><a href="/login">로그인</a></div>
+      </form>
+    </div>
+  </div>
+<script type="module">
+  import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js'
+  import { app } from '/javascripts/firebase.js'
+  const auth = getAuth(app)
+  console.log(auth);
+  const join = document.querySelector("#join")
+  // 회원가입 버튼을 눌렀을 때 실행됩니다.
+  // button에 type이 없으면 디폴트가 submit 이므로 굳이 click 이벤트로 처리하지 않아도
+  // 서버로 전송이 됩니다.
+  // <input type='button'> 은 submit이 자동 발생하지 않으므로 click event 별도로 작성해야 함.
+  // submit 이슈가 있어서 서버로 전송 후 새로고침이 발동합니다. 이벤트 전이가 일어나서 화면 refresh 발생
+  // 화면 refresh 발생을 막기 위해 event.preventDefault()를 명시하여 이벤트 전이를 막을 것.
+  join.addEventListener('submit',function(event) {
+    event.preventDefault() // submit 이슈 방지용 config
+    console.log('회원가입 호출 성공');
+    const u_email = document.querySelector("#email").value
+    const u_pw = document.querySelector("#password").value
+    console.log(`u_email:${u_email}, u_pw${u_pw}`);
+    createUserWithEmailAndPassword(auth,u_email,u_pw) // firebase 서버에 매개변수 기반 인증 요청
+    .then((response) => {
+    // 회원가입에 성공하면 함수에 파라미터에 인증객체와 이메일과 비번을 비교해서
+    // 일치하면 firebase가 응답으로 메시지(response)를 줄 것을 약속. - 콜백함수
+    console.log(response);
+    // 회원가입에 성공하면 어디로 가면 될까요? - 로그인 화면으로 이동
+    // location.href = "/login"
+    }) // end of createUserWithEmailAndPassword
+    .catch((error) => {
+      const errorCode = error.Code
+      const errorMessage = error.message
+      console.log(`${errorCode}, ${errorMessage}`);
+    })
+  }); // 회원가입 이벤트 처리 끝.
+</script>  
+

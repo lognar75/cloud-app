@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!--
+  type = text/javascript (CJS 방식)
+  type = module (ESM 방식)
+  ESM 방식으로 작성 시 선언 보다 수행이 앞으로 와도 에러 발생 안함
+  CJS 방식으로 작성 시 선언 보다 수행이 앞으로 오면 에러 발생 (DOM tree가 완료되지 않아서)
+  -->
+  <script type="module"> 
+    const root = document.querySelector("#root")
+    root.innerText= "<h1>삽입</h1>"
+  </script>
+  <div id="root"></div>
+</body>
+</html>

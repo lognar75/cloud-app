@@ -1,0 +1,50 @@
+// 의존성 주입으로 설치한 express 프레임워크 객체를 참조한다.
+// npm i express으로 설치해서 require('express')로 불러서 쓸수 있다.
+// npm i -D express 는 package.json에서 dev dependencis를 참조하여 모듈 설치
+var express = require('express'); // 모듈(CJS, ESM)
+var router = express.Router();
+
+/* GET users listing. */
+router.get('/', function(req, res, next) {
+  res.send('respond with a resource');
+});
+// 클라이언트에서 서버측에 요청하는 방법에는 GET(조회), POST(등록), PUT(수정), DELETE(삭제)
+// get 메서드의 두번째 파라미터에는 요청객체(req), 응답객체(res), 미들웨어 연결(next).. next는 생략 가능
+// 요청객체는 주로 사용자가 입력한 값을 서버에서 요청할 때 사용
+// 응답객체는 주로 mime/type 설정하기, 응답페이지 요청하기 등에 사용
+// 
+// 마이페이지 - 인증 후에 보여지는 메뉴입니다.
+// -> http://localhost:3000/users/mypage
+router.get('/mypage', function(req, res, next) {
+  // 응답객체는 send메서드와 render 메서드를 제공함
+  // send는 파라미터에 있는 문자열이 출력되고, 우리는 mypage 화면을 출력할거니까 render 함수를 호출함
+  // res.send('respond with a resource');
+  res.render('index', {title:'마이페이지', pageName:'pages/users/mypage.ejs'})
+});
+
+// 회원정보 수정
+// -> http://localhost:3000/users/memberUpdate -> 404번
+router.get('/memberUpdate', function(req, res, next) {
+  res.render('index', {title:'회원정보수정', pageName:'pages/users/memberUpdate.ejs'})
+});
+
+// 장바구니
+// http://localhost:3000/users/cart
+
+router.get('/cart', function(req, res, next) {
+  res.render('index', {title:'장바구니', pageName:'pages/users/cart.ejs'})
+});
+
+// 회원가입
+// http://localhost:3000/users/join
+
+router.get('/join', function(req, res, next) {
+  res.render('index', {title:'회원가입', pageName:'pages/users/join.ejs'})
+});
+
+router.post('/join2', function(req, res, next) {
+  // 응답을 render 함수 사용하면 mime type -> text/html이고 
+  res.send('<h1> post </h1> 요청 테스트'); // mime-type : text/plain
+});
+
+module.exports = router;

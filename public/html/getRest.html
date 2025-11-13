@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    function login(){
+      // document -> getRest.html 문서 전체
+      // http://locahost:5500/public/html/getRest.html
+      // 로그인 버튼 클릭 -> login() 호출 ->
+      // http://locahost:5500/public/html/getRestAction.html?email=kiwi@hot.com
+      document.querySelector("#f_login").submit()
+    }
+  </script>
+</head>
+
+<body>
+  <form id="f_login" method="get" action="getRestAction.html"> 
+    email : <input type = "text" id="email" name="email"><br>
+    password : <input type = "password" id="password" name="password"><br>
+    <input type="button" value="로그인" onClick="login()">
+  </form>
+</body>
+</html>
